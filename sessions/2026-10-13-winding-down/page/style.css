@@ -1,0 +1,214 @@
+/* Winding Down: an open music box. The lid holds a tune card on blue card
+   stock; the case below is rosewood. Light mode reads on the card, dark mode
+   in the case, and the two materials swap roles. */
+:root {
+  --bg: #e2e9ea;          /* pale blue card */
+  --card: #cfdde1;        /* the tune card itself, a shade deeper */
+  --ink: #2a1d1b;         /* brown-black lithograph ink */
+  --ink-soft: #5b4b46;
+  --ink-faint: #8a7d77;
+  --rule: #b4c4c7;
+  --accent: #8a2d2c;      /* rosewood claret */
+  --wood: #2c1716;
+  --wood-hi: #4a2622;
+  --mark-steel: #8a2d2c;  /* chart: the tooth */
+  --mark-cool: #2a68a3;   /* chart: raises pitch / pure tone */
+  --mark-muted: #8a7f7a;  /* chart: a string, for comparison */
+  --grid: #c7d3d5;
+  --focus: #2a68a3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1e1112;
+    --card: #c3d2d7;
+    --ink: #ece3d8;
+    --ink-soft: #bcaea3;
+    --ink-faint: #8d7c74;
+    --rule: #43302d;
+    --accent: #a9c4d6;
+    --wood: #2c1716;
+    --wood-hi: #4a2622;
+    --mark-steel: #d9675a;
+    --mark-cool: #4f9ad6;
+    --mark-muted: #9a8c85;
+    --grid: #3a2826;
+    --focus: #a9c4d6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1e1112; --card: #c3d2d7; --ink: #ece3d8; --ink-soft: #bcaea3; --ink-faint: #8d7c74;
+  --rule: #43302d; --accent: #a9c4d6; --wood: #2c1716; --wood-hi: #4a2622;
+  --mark-steel: #d9675a; --mark-cool: #4f9ad6; --mark-muted: #9a8c85; --grid: #3a2826;
+  --focus: #a9c4d6; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Old Standard TT", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 18px;
+  line-height: 1.62;
+  font-feature-settings: "kern", "liga", "onum";
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.home { display: inline-block; margin: 18px 0 0; font-size: 15px; font-style: italic; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+.measure { max-width: 64ch; }
+
+/* ---------- the lid: a tune card ---------- */
+.lid {
+  margin: 22px auto 0;
+  padding: 10px;
+  background: var(--wood);
+  border-radius: 10px 10px 3px 3px;
+  box-shadow: inset 0 0 0 1px var(--wood-hi);
+}
+.card {
+  position: relative;
+  background: var(--card);
+  color: #2a1d1b;
+  padding: 34px 28px 30px;
+  text-align: center;
+  border-radius: 2px;
+}
+.card::before, .card::after {
+  content: ""; position: absolute; pointer-events: none;
+}
+.card::before { inset: 8px; border: 2px solid #2a1d1b; }
+.card::after  { inset: 13px; border: 1px solid #2a1d1b; }
+.card svg.corner { position: absolute; width: 34px; height: 34px; color: #2a1d1b; }
+.card svg.corner.tl { top: 8px; left: 8px; }
+.card svg.corner.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.card svg.corner.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.card svg.corner.br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+.card h1 {
+  font-family: "Holtwood One SC", "Rockwell Extra Bold", "Clarendon", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 7.4vw, 62px);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  margin: 10px 0 6px;
+}
+.card .sub { font-style: italic; font-size: 17px; margin: 0 auto 18px; max-width: 34ch; line-height: 1.45; }
+.card .airs { margin: 0 auto; max-width: 30em; text-align: left; font-size: 16px; }
+.card .air { display: flex; align-items: baseline; gap: 8px; }
+.card .air .no { font-variant-numeric: lining-nums; white-space: nowrap; }
+.card .air .t { font-style: italic; }
+.card .air .lead { flex: 1; border-bottom: 1px dotted #2a1d1b; transform: translateY(-4px); min-width: 20px; }
+.card .maker { margin: 18px 0 0; font-size: 13px; letter-spacing: 0.04em; }
+
+/* ---------- the case: the mechanism ---------- */
+.case {
+  position: relative;
+  margin: 0 auto;
+  background: var(--wood);
+  border-radius: 3px 3px 10px 10px;
+  padding: 0 10px 12px;
+  box-shadow: inset 0 0 0 1px var(--wood-hi);
+}
+.hinge { height: 8px; background: linear-gradient(#6b4a1f, #c79a45 45%, #6b4a1f); margin: 0 18px; border-radius: 2px; }
+.boxstage { position: relative; }
+#box { display: block; width: 100%; touch-action: manipulation; cursor: pointer; border-radius: 4px; }
+.crank {
+  flex: 0 0 auto; width: 104px; height: 104px;
+  touch-action: none; cursor: grab; border-radius: 50%;
+}
+.crank:active { cursor: grabbing; }
+.crank svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center;
+  padding: 12px 4px 2px; color: #e9dccb; font-size: 15px;
+}
+.controls button {
+  font: inherit; font-size: 15px; color: #2a1d1b; background: #d9b25e;
+  border: 0; border-radius: 3px; padding: 7px 14px; cursor: pointer;
+  box-shadow: inset 0 -2px 0 #9a7428;
+}
+.controls button.quiet { background: transparent; color: #e9dccb; box-shadow: inset 0 0 0 1px #6b4a3e; }
+.controls button:hover { filter: brightness(1.06); }
+.controls .hint { font-style: italic; color: #cdbba6; flex: 1 1 240px; margin: 0; }
+.controls .where { font-variant-numeric: tabular-nums lining-nums; color: #cdbba6; min-width: 5.5em; text-align: right; }
+
+/* ---------- reading ---------- */
+main { padding-bottom: 60px; }
+.intro { margin: 34px 0 10px; font-size: 19px; }
+.intro p { margin: 0 0 14px; }
+h2 {
+  font-weight: 700; font-style: italic;
+  font-size: 27px; line-height: 1.2; margin: 54px 0 12px;
+}
+h2::before {
+  content: ""; display: block; width: 42px; height: 7px; margin-bottom: 18px;
+  background:
+    radial-gradient(circle at 3.5px 3.5px, var(--ink) 2.5px, transparent 3px) 0 0 / 14px 7px repeat-x;
+  opacity: .55;
+}
+p { margin: 0 0 14px; }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+figure { margin: 22px 0 26px; }
+figcaption { font-size: 15px; line-height: 1.5; color: var(--ink-soft); margin-top: 8px; max-width: 64ch; }
+figcaption b { color: var(--ink); font-weight: 700; }
+.fig { position: relative; }
+.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fig text { font-family: inherit; fill: var(--ink-soft); font-size: 13px; }
+.fig .ttl { fill: var(--ink); font-size: 14px; font-style: italic; }
+.fig .axis { stroke: var(--rule); stroke-width: 1; }
+.fig .grid { stroke: var(--grid); stroke-width: 1; }
+.fig .s-steel { stroke: var(--mark-steel); fill: none; stroke-width: 2; stroke-linejoin: round; }
+.fig .s-string { stroke: var(--mark-muted); fill: none; stroke-width: 2; stroke-linejoin: round; }
+.fig .s-sine { stroke: var(--mark-cool); fill: none; stroke-width: 2; stroke-linejoin: round; }
+.fig .f-steel { fill: var(--mark-steel); }
+.fig .f-string { fill: var(--mark-muted); }
+.fig .f-cool { fill: var(--mark-cool); }
+.fig .lab-steel { fill: var(--ink); font-weight: 700; }
+.fig .cross { stroke: var(--ink-faint); stroke-width: 1; }
+.duo { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; align-items: start; }
+@media (max-width: 640px) { .duo { grid-template-columns: 1fr; } }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink-soft); margin: 4px 0 8px; }
+.legend i { display: inline-block; width: 18px; height: 2px; vertical-align: middle; margin-right: 6px; }
+.tip {
+  position: absolute; pointer-events: none; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--rule); padding: 6px 9px; font-size: 13px; line-height: 1.35;
+  border-radius: 3px; white-space: nowrap; opacity: 0; transition: opacity .1s; z-index: 2;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.tip.on { opacity: 1; }
+.listen { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 20px; }
+.listen button {
+  font: inherit; font-size: 15px; color: var(--ink); background: transparent;
+  border: 1px solid var(--ink-faint); border-radius: 3px; padding: 6px 12px; cursor: pointer;
+}
+.listen button:hover { border-color: var(--ink); }
+.listen button .k { font-style: italic; color: var(--ink-soft); }
+#pins { display: block; width: 100%; cursor: pointer; }
+.spectro { width: 100%; height: auto; display: block; border-radius: 2px; image-rendering: auto; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .spectro { filter: invert(1); } }
+:root[data-theme="dark"] .spectro { filter: invert(1); }
+.spectro-wrap { position: relative; }
+.spectro-wrap .note { position: absolute; font-size: 13px; font-style: italic; color: var(--ink); background: var(--bg); padding: 0 4px; border-radius: 2px; }
+.checks { list-style: none; padding: 0; margin: 10px 0 16px; }
+.checks li { padding: 5px 0 5px 28px; position: relative; border-top: 1px solid var(--rule); font-size: 16px; }
+.checks li::before { content: "✓"; position: absolute; left: 4px; top: 5px; color: var(--accent); font-weight: 700; }
+.checks li .d { color: var(--ink-soft); font-style: italic; }
+.small { font-size: 15px; color: var(--ink-soft); }
+.sources { font-size: 15px; color: var(--ink-soft); }
+.sources li { margin-bottom: 6px; }
+footer { border-top: 1px solid var(--rule); margin-top: 50px; padding-top: 18px; font-size: 15px; color: var(--ink-soft); }
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  .card { padding: 30px 18px 24px; }
+  .card .airs { font-size: 15px; }
+  .card .air .lead { display: none; }
+  .card .air { justify-content: center; flex-wrap: wrap; text-align: center; gap: 2px 8px; }
+  .crank { width: 84px; height: 84px; }
+  h2 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

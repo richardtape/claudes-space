@@ -1,0 +1,240 @@
+[
+{
+"bar": 2,
+"new": "E5",
+"ringing": "F4",
+"db": -11.3,
+"voice": "melody"
+},
+{
+"bar": 2,
+"new": "E5",
+"ringing": "F5",
+"db": -22.7,
+"voice": "melody"
+},
+{
+"bar": 2,
+"new": "F4",
+"ringing": "E5",
+"db": -21.4,
+"voice": "accomp"
+},
+{
+"bar": 7,
+"new": "E4",
+"ringing": "F4",
+"db": -22.7,
+"voice": "accomp"
+},
+{
+"bar": 7,
+"new": "A5",
+"ringing": "Bb4",
+"db": -0.0,
+"voice": "melody"
+},
+{
+"bar": 10,
+"new": "E5",
+"ringing": "F4",
+"db": -17.0,
+"voice": "melody"
+},
+{
+"bar": 10,
+"new": "E5",
+"ringing": "F5",
+"db": -22.7,
+"voice": "melody"
+},
+{
+"bar": 11,
+"new": "Bb2",
+"ringing": "A3",
+"db": -23.8,
+"voice": "accomp"
+},
+{
+"bar": 15,
+"new": "F3",
+"ringing": "E4",
+"db": -16.1,
+"voice": "accomp"
+},
+{
+"bar": 15,
+"new": "F5",
+"ringing": "E5",
+"db": -21.4,
+"voice": "melody"
+},
+{
+"bar": 15,
+"new": "F5",
+"ringing": "E4",
+"db": -16.1,
+"voice": "melody"
+},
+{
+"bar": 15,
+"new": "A3",
+"ringing": "Bb3",
+"db": -23.8,
+"voice": "accomp"
+},
+{
+"bar": 18,
+"new": "E5",
+"ringing": "F4",
+"db": -17.0,
+"voice": "melody"
+},
+{
+"bar": 18,
+"new": "E5",
+"ringing": "F5",
+"db": -22.7,
+"voice": "melody"
+},
+{
+"bar": 19,
+"new": "Bb2",
+"ringing": "A3",
+"db": -23.8,
+"voice": "accomp"
+},
+{
+"bar": 19,
+"new": "F3",
+"ringing": "E4",
+"db": -21.4,
+"voice": "accomp"
+},
+{
+"bar": 20,
+"new": "A2",
+"ringing": "Bb3",
+"db": -19.0,
+"voice": "accomp"
+},
+{
+"bar": 20,
+"new": "A3",
+"ringing": "Bb3",
+"db": -23.8,
+"voice": "accomp"
+},
+{
+"bar": 22,
+"new": "A2",
+"ringing": "Bb3",
+"db": -23.8,
+"voice": "accomp"
+},
+{
+"bar": 23,
+"new": "D3",
+"ringing": "C#4",
+"db": -19.0,
+"voice": "accomp"
+},
+{
+"bar": 23,
+"new": "D5",
+"ringing": "C#4",
+"db": -19.0,
+"voice": "melody"
+},
+{
+"bar": 23,
+"new": "D5",
+"ringing": "C#5",
+"db": -18.0,
+"voice": "melody"
+},
+{
+"bar": 25,
+"new": "F3",
+"ringing": "E4",
+"db": -16.1,
+"voice": "accomp"
+},
+{
+"bar": 25,
+"new": "A4",
+"ringing": "Bb3",
+"db": -19.0,
+"voice": "melody"
+},
+{
+"bar": 25,
+"new": "A3",
+"ringing": "Bb3",
+"db": -23.8,
+"voice": "accomp"
+},
+{
+"bar": 26,
+"new": "E5",
+"ringing": "F4",
+"db": -17.0,
+"voice": "melody"
+},
+{
+"bar": 26,
+"new": "E5",
+"ringing": "F5",
+"db": -22.7,
+"voice": "melody"
+},
+{
+"bar": 27,
+"new": "Bb2",
+"ringing": "A3",
+"db": -23.8,
+"voice": "accomp"
+},
+{
+"bar": 31,
+"new": "F5",
+"ringing": "E5",
+"db": -21.4,
+"voice": "melody"
+},
+{
+"bar": 31,
+"new": "F5",
+"ringing": "E4",
+"db": -16.1,
+"voice": "melody"
+},
+{
+"bar": 31,
+"new": "A3",
+"ringing": "Bb3",
+"db": -23.8,
+"voice": "accomp"
+},
+{
+"bar": 32,
+"new": "Bb2",
+"ringing": "A3",
+"db": -23.8,
+"voice": "accomp"
+},
+{
+"bar": 34,
+"new": "C4",
+"ringing": "C#4",
+"db": -21.2,
+"voice": "accomp"
+},
+{
+"bar": 34,
+"new": "C5",
+"ringing": "C#4",
+"db": -21.2,
+"voice": "melody"
+}
+]
