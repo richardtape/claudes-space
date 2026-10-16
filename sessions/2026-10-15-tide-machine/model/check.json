@@ -1,0 +1,122 @@
+{
+ "8443970": {
+  "name": "Boston",
+  "n_constituents": 34,
+  "yearly": {
+   "rms_mm": 0.30000168587398696,
+   "max_mm": 0.7342875369585888
+  },
+  "continuous": {
+   "rms_mm": 8.894458782600912,
+   "max_mm": 34.44232241804524
+  }
+ },
+ "8410140": {
+  "name": "Eastport",
+  "n_constituents": 34,
+  "yearly": {
+   "rms_mm": 0.3212708776195563,
+   "max_mm": 0.9066363727019966
+  },
+  "continuous": {
+   "rms_mm": 19.328346940515512,
+   "max_mm": 62.45157633061859
+  }
+ },
+ "8447930": {
+  "name": "Woods Hole",
+  "n_constituents": 34,
+  "yearly": {
+   "rms_mm": 0.29103120932412335,
+   "max_mm": 0.5760415284497121
+  },
+  "continuous": {
+   "rms_mm": 2.1801271004888685,
+   "max_mm": 8.550644490288182
+  }
+ },
+ "9414290": {
+  "name": "San Francisco",
+  "n_constituents": 33,
+  "yearly": {
+   "rms_mm": 0.3076720103659557,
+   "max_mm": 0.7450569767115112
+  },
+  "continuous": {
+   "rms_mm": 6.547720849382194,
+   "max_mm": 28.82638026193063
+  }
+ },
+ "9447130": {
+  "name": "Seattle",
+  "n_constituents": 34,
+  "yearly": {
+   "rms_mm": 0.3751201375409457,
+   "max_mm": 1.0188143132660032
+  },
+  "continuous": {
+   "rms_mm": 14.319944395955313,
+   "max_mm": 63.19309974942802
+  }
+ },
+ "9455920": {
+  "name": "Anchorage",
+  "n_constituents": 120,
+  "yearly": {
+   "rms_mm": 0.49673607422636423,
+   "max_mm": 1.6605642439757595
+  },
+  "continuous": {
+   "rms_mm": 31.50174986953968,
+   "max_mm": 163.80183765644406
+  }
+ },
+ "8729840": {
+  "name": "Pensacola",
+  "n_constituents": 30,
+  "yearly": {
+   "rms_mm": 0.29278108304280936,
+   "max_mm": 0.6101934993318903
+  },
+  "continuous": {
+   "rms_mm": 2.6697026918707,
+   "max_mm": 11.7369986863044
+  }
+ },
+ "1612340": {
+  "name": "Honolulu",
+  "n_constituents": 31,
+  "yearly": {
+   "rms_mm": 0.2918315987447663,
+   "max_mm": 0.590918452754198
+  },
+  "continuous": {
+   "rms_mm": 2.5999068634685494,
+   "max_mm": 9.768883068374755
+  }
+ },
+ "8771450": {
+  "name": "Galveston Pier 21",
+  "n_constituents": 32,
+  "yearly": {
+   "rms_mm": 0.2914451388782036,
+   "max_mm": 0.5857413609422352
+  },
+  "continuous": {
+   "rms_mm": 2.485805029438819,
+   "max_mm": 10.555673017863615
+  }
+ },
+ "8724580": {
+  "name": "Key West",
+  "n_constituents": 32,
+  "yearly": {
+   "rms_mm": 0.29117104155667145,
+   "max_mm": 0.5730630097123268
+  },
+  "continuous": {
+   "rms_mm": 2.2081424308712405,
+   "max_mm": 9.162410014232764
+  }
+ }
+}
