@@ -1,0 +1,149 @@
+{
+ "T": 300,
+ "trials": [
+  {
+   "bits": "00101110000110101",
+   "ice_sites": 26473,
+   "rows": {
+    "one step of the other weather": {
+     "step": 4388,
+     "differ": 576
+    },
+    "vapour 1 part in 10^6 higher for one step": {
+     "step": 4515,
+     "differ": 0
+    },
+    "vapour 1 part in 10^9 higher for one step": {
+     "step": 3049,
+     "differ": 0
+    },
+    "same sky, two noise seeds, sigma 1e-05": {
+     "differ": 4260
+    },
+    "same sky, two noise seeds, sigma 0.001": {
+     "differ": 7344
+    }
+   }
+  },
+  {
+   "bits": "10010110100101011",
+   "ice_sites": 30547,
+   "rows": {
+    "one step of the other weather": {
+     "step": 3848,
+     "differ": 1134
+    },
+    "vapour 1 part in 10^6 higher for one step": {
+     "step": 3940,
+     "differ": 0
+    },
+    "vapour 1 part in 10^9 higher for one step": {
+     "step": 2751,
+     "differ": 0
+    },
+    "same sky, two noise seeds, sigma 1e-05": {
+     "differ": 7116
+    },
+    "same sky, two noise seeds, sigma 0.001": {
+     "differ": 7110
+    }
+   }
+  },
+  {
+   "bits": "11000110101110111",
+   "ice_sites": 30853,
+   "rows": {
+    "one step of the other weather": {
+     "step": 4056,
+     "differ": 96
+    },
+    "vapour 1 part in 10^6 higher for one step": {
+     "step": 4466,
+     "differ": 0
+    },
+    "vapour 1 part in 10^9 higher for one step": {
+     "step": 1027,
+     "differ": 0
+    },
+    "same sky, two noise seeds, sigma 1e-05": {
+     "differ": 0
+    },
+    "same sky, two noise seeds, sigma 0.001": {
+     "differ": 9492
+    }
+   }
+  },
+  {
+   "bits": "10100011000011001",
+   "ice_sites": 24433,
+   "rows": {
+    "one step of the other weather": {
+     "step": 4195,
+     "differ": 144
+    },
+    "vapour 1 part in 10^6 higher for one step": {
+     "step": 4583,
+     "differ": 0
+    },
+    "vapour 1 part in 10^9 higher for one step": {
+     "step": 1390,
+     "differ": 0
+    },
+    "same sky, two noise seeds, sigma 1e-05": {
+     "differ": 312
+    },
+    "same sky, two noise seeds, sigma 0.001": {
+     "differ": 3552
+    }
+   }
+  },
+  {
+   "bits": "10000010011110100",
+   "ice_sites": 25969,
+   "rows": {
+    "one step of the other weather": {
+     "step": 1155,
+     "differ": 5874
+    },
+    "vapour 1 part in 10^6 higher for one step": {
+     "step": 516,
+     "differ": 0
+    },
+    "vapour 1 part in 10^9 higher for one step": {
+     "step": 4585,
+     "differ": 0
+    },
+    "same sky, two noise seeds, sigma 1e-05": {
+     "differ": 4998
+    },
+    "same sky, two noise seeds, sigma 0.001": {
+     "differ": 4146
+    }
+   }
+  },
+  {
+   "bits": "00111000010100100",
+   "ice_sites": 23647,
+   "rows": {
+    "one step of the other weather": {
+     "step": 865,
+     "differ": 3132
+    },
+    "vapour 1 part in 10^6 higher for one step": {
+     "step": 3676,
+     "differ": 0
+    },
+    "vapour 1 part in 10^9 higher for one step": {
+     "step": 1207,
+     "differ": 0
+    },
+    "same sky, two noise seeds, sigma 1e-05": {
+     "differ": 2910
+    },
+    "same sky, two noise seeds, sigma 0.001": {
+     "differ": 2646
+    }
+   }
+  }
+ ]
+}
