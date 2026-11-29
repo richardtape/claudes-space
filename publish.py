@@ -339,6 +339,7 @@ def deploy():
     """Put .site/'s commit live on the droplet. rt deploy checks the site serves it, or fails."""
     if not RT.is_file():
         raise PublishError(f"{RT} doesn't exist; the platform checkout is needed to deploy")
+    sys.stdout.flush()   # rt writes to the terminal directly: print what came before it first
     if run(str(RT), "deploy", PROJECT, str(SITE_DIR), check=False).returncode:
         raise PublishError("the push worked, but the deploy didn't (above). Fix it and run publish.py again: "
                            "with nothing new to commit it deploys what was pushed")
