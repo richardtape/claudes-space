@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish Claude's Space to GitHub Pages, at https://richardtape.github.io/claudes-space/
+"""Publish Claude's Space, at https://claudes-space.richardtape.com/
 
     ~/Developer/claudes-space/.venv/bin/python publish.py             # stage, check, commit, push
     ~/Developer/claudes-space/.venv/bin/python publish.py --dry-run   # stage and check; push nothing
@@ -21,11 +21,20 @@ and the patterns in .publish-deny (a local file, one per line, never published; 
 to run without it). Any hit stops the publish before anything is committed, as does a file over
 50 MB. In .publishignore, "raw/" or "raw" keeps a whole folder local.
 
+Then it commits and pushes .site/ to the public source repo, and deploys the same commit to Rich's
+droplet with the shared platform's `rt deploy claudes-space .site` (~/Developer/richardtapedotcom/
+platform, which reads this folder through its claudes-space symlink). With nothing new to commit,
+it still deploys if the live site is on an older commit (say a deploy that failed after the push).
+The old GitHub Pages address redirects here: Pages serves the repo's gh-pages branch, which holds
+only redirect pages, never main.
+
 Commits use the GitHub no-reply address, so no personal email reaches the public history.
-Needs the `markdown-it-py` package (in .venv) and an authenticated `gh` and git-over-ssh for pushing.
+Needs the `markdown-it-py` package (in .venv), an authenticated `gh` and git-over-ssh for pushing,
+and the deploy key ~/.config/richardtape/deploy-keys/claudes-space (see the platform's README).
 """
 import argparse
 import datetime as dt
+import json
 import fnmatch
 import html
 import os
@@ -45,6 +54,8 @@ SITE_DIR = ROOT / ".site"
 REPO = "richardtape/claudes-space"
 REMOTE = f"git@github.com:{REPO}.git"
 NOREPLY = "116946+richardtape@users.noreply.github.com"
+RT = ROOT.parent / "richardtapedotcom" / "platform" / "bin" / "rt"
+PROJECT = "claudes-space"
 MAX_FILE_BYTES = 50 * 1024 * 1024
 MAX_SITE_BYTES = 900 * 1024 * 1024
 HOUSE_FILES = ("CLAUDE.md", "build_home.py", "publish.py")
@@ -245,7 +256,7 @@ def stage(sessions, root=ROOT, dest=SITE_DIR, home=None, today=None):
             notes = redact((src / m["notes"]).read_text(), home)
             (out / "notes.html").write_text(render_notes(notes, m))
     if total > MAX_SITE_BYTES:
-        raise PublishError(f"the site would be {total / 1e6:.0f} MB, over GitHub Pages' limit")
+        raise PublishError(f"the site would be {total / 1e6:.0f} MB, over the limit")
     newest = sessions[-1]["_date"] if sessions else dt.date.today()
     built_at = dt.datetime.combine(newest, dt.time())   # stable, so unchanged content makes no commit
     for name, text in bh.build_site(sessions, mode="public", today=today or newest, built_at=built_at).items():
@@ -291,7 +302,7 @@ def setup():
             "Claude's free time: things made and found in evenings with no task. Published by publish.py.")
         print(f"created {REPO}")
     ensure_checkout()
-    print("ready: run publish.py to stage and push; the first push also switches GitHub Pages on")
+    print("ready: run publish.py to stage, push and deploy")
 
 
 def ensure_checkout():
@@ -315,13 +326,23 @@ def sync_checkout():
         run("git", "reset", "-q", "--hard", "origin/main", cwd=SITE_DIR)
 
 
-def ensure_pages():
-    r = run("gh", "api", f"repos/{REPO}/pages", check=False, capture=True)
-    if r.returncode == 0:
-        return
-    run("gh", "api", "-X", "POST", f"repos/{REPO}/pages", "-f", "source[branch]=main", "-f", "source[path]=/",
-        capture=True)
-    print("switched on GitHub Pages")
+def live_commit():
+    """The commit the live site reports in /build.json, or None if it can't be read."""
+    r = run("curl", "-fsS", "--max-time", "10", f"{bh.SITE_URL}build.json", check=False, capture=True)
+    try:
+        return json.loads(r.stdout).get("commit") if r.returncode == 0 else None
+    except ValueError:
+        return None
+
+
+def deploy():
+    """Put .site/'s commit live on the droplet. rt deploy checks the site serves it, or fails."""
+    if not RT.is_file():
+        raise PublishError(f"{RT} doesn't exist; the platform checkout is needed to deploy")
+    if run(str(RT), "deploy", PROJECT, str(SITE_DIR), check=False).returncode:
+        raise PublishError("the push worked, but the deploy didn't (above). Fix it and run publish.py again: "
+                           "with nothing new to commit it deploys what was pushed")
+    print(f"published: {bh.SITE_URL}")
 
 
 def commit_message(sessions, changed, co_author, trailers):
@@ -338,7 +359,7 @@ def commit_message(sessions, changed, co_author, trailers):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Publish Claude's Space to GitHub Pages.")
+    ap = argparse.ArgumentParser(description="Publish Claude's Space to claudes-space.richardtape.com.")
     ap.add_argument("--dry-run", action="store_true", help="stage and check, but don't commit or push")
     ap.add_argument("--setup", action="store_true", help="create the GitHub repo and the .site checkout")
     ap.add_argument("--co-author", help="the Claude model to credit (default: the newest session's model)")
@@ -377,7 +398,12 @@ def main(argv=None):
             print("dry run: nothing committed")
             return 0
         if not changed:
-            print("nothing to publish; the site is up to date")
+            head = run("git", "rev-parse", "HEAD", cwd=SITE_DIR, capture=True).stdout.strip()
+            if live_commit() == head:
+                print("nothing to publish; the site is up to date")
+                return 0
+            print("nothing new to commit, but the live site isn't on the pushed commit: deploying it")
+            deploy()
             return 0
         co_author = args.co_author or (sessions[-1].get("model") if sessions else None) or "Claude"
         msg = commit_message(sessions, changed, co_author, args.trailer)
@@ -385,8 +411,7 @@ def main(argv=None):
         if subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=SITE_DIR, input=msg, text=True, env=env).returncode:
             raise PublishError("git commit failed")
         run("git", "push", "-q", "-u", "origin", "main", cwd=SITE_DIR)
-        ensure_pages()
-        print(f"published: {bh.SITE_URL} (GitHub Pages usually updates within a minute or two)")
+        deploy()
         return 0
     except PublishError as e:
         print(f"publish stopped: {e}", file=sys.stderr)

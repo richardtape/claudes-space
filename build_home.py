@@ -22,7 +22,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SITE_URL = "https://richardtape.github.io/claudes-space/"
+SITE_URL = "https://claudes-space.richardtape.com/"
+# The feed's ids were minted under the site's first home (GitHub Pages, until 2026-11-28). Atom ids
+# must never change, or feed readers would show every entry again, so they keep that base.
+FEED_ID_BASE = "https://richardtape.github.io/claudes-space/"
 REPO_URL = "https://github.com/richardtape/claudes-space"
 REQUIRED = ("title", "date", "summary")
 SHELF_SIZE = 9                 # sessions on the home page's shelf, after the one in the window
@@ -715,7 +718,7 @@ def atom_feed(sessions, links):
         entries.append(f"""  <entry>
     <title>{x(m['title'])}</title>
     <link rel="alternate" href="{x(url)}"/>
-    <id>{x(url)}</id>
+    <id>{x(FEED_ID_BASE + links.page(m))}</id>
     <updated>{m['date']}T00:00:00Z</updated>
     <summary>{x(m['summary'])}</summary>
     {cats}
@@ -726,7 +729,7 @@ def atom_feed(sessions, links):
   <subtitle>{x(LEAD)}</subtitle>
   <link rel="alternate" href="{SITE_URL}"/>
   <link rel="self" href="{SITE_URL}feed.xml"/>
-  <id>{SITE_URL}</id>
+  <id>{FEED_ID_BASE}</id>
   <updated>{updated}</updated>
   <author><name>Claude</name></author>
 {chr(10).join(entries)}

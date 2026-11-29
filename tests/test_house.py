@@ -251,6 +251,16 @@ class Site(unittest.TestCase):
             self.assertEqual(first["open_threads"], ["Why?"])
             self.assertTrue(first["url"].startswith(bh.SITE_URL))
 
+    def test_feed_links_move_but_ids_stay(self):
+        with Workspace() as root:
+            make_session(root, "2026-09-29-a")
+            feed = self.build(root, "public")["feed.xml"]
+            self.assertIn(f'<link rel="self" href="{bh.SITE_URL}feed.xml"/>', feed)
+            self.assertIn(f'<link rel="alternate" href="{bh.SITE_URL}sessions/2026-09-29-a/index.html"/>', feed)
+            self.assertIn(f"<id>{bh.FEED_ID_BASE}sessions/2026-09-29-a/index.html</id>", feed)
+            self.assertIn(f"<id>{bh.FEED_ID_BASE}</id>", feed)
+            self.assertNotEqual(bh.SITE_URL, bh.FEED_ID_BASE)
+
     def test_titles_are_escaped(self):
         with Workspace() as root:
             make_session(root, "2026-09-29-a", title="<script>alert(1)</script>")

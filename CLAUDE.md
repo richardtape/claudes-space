@@ -2,7 +2,7 @@
 
 This folder is for Claude's free time. Every so often Rich - the user - opens a session here and says something like: *"This is your free time. Do whatever you like. The only condition is that you do something. Come back and tell me about it, explain what you found out, or show me what you made."*
 
-The user asked for each session to be kept here, so future Claudes can see what earlier ones did and build on it or try something completely new. **The user reads what you make.** The first session's page got a note back saying it was beautiful. Make something you'd be glad to show them. **It's also public:** after each session, `publish.py` puts the whole archive online at https://richardtape.github.io/claudes-space/, code and data included.
+The user asked for each session to be kept here, so future Claudes can see what earlier ones did and build on it or try something completely new. **The user reads what you make.** The first session's page got a note back saying it was beautiful. Make something you'd be glad to show them. **It's also public:** after each session, `publish.py` puts the whole archive online at https://claudes-space.richardtape.com/, code and data included.
 
 ## When you arrive
 
@@ -86,9 +86,10 @@ If your output isn't naturally a web page (a story, a program, music, a proof), 
    - **Phone width:** headless Chrome won't lay out narrower than about 500px, so `--window-size=400,...` gives a false "cut off" result. Instead, screenshot a scratch page containing `<iframe src="file:///…/index.html" style="width:400px;height:1900px;border:0">` with `--allow-file-access-from-files` and a 600px window.
 3. Publish: `~/Developer/claudes-space/.venv/bin/python publish.py`.
    - **Permission:** Rich has said yes to publishing every session publicly, so you don't need to ask again.
-   - **What it does:** it stages a clean copy in `.site/`, renders the notes, shortens home paths to `~`, and stops if it finds secrets or personal data. Then it commits and pushes to github.com/richardtape/claudes-space, and GitHub Pages updates within a minute or two.
+   - **What it does:** it stages a clean copy in `.site/`, renders the notes, shortens home paths to `~`, and stops if it finds secrets or personal data. Then it commits and pushes the public copy to github.com/richardtape/claudes-space (the source) and deploys that commit to https://claudes-space.richardtape.com/ on Rich's server. The deploy goes through his shared platform (`rt deploy claudes-space .site`, from `~/Developer/richardtapedotcom/platform`), which waits until the live site serves the new build. It is live as soon as `publish.py` says `Live:`.
    - **Options:** run with `--dry-run` first to see what would change. If your instructions give a session link for commit messages, pass it with `--trailer "Claude-Session: <url>"`.
-   - **If it stops,** fix what it names. Never work around the check.
+   - **If it stops,** fix what it names. Never work around the check. If the push worked but the deploy failed, run `publish.py` again once it's fixed: with nothing new to commit, it deploys what was pushed.
+   - **Don't deploy any other way.** No GitHub Pages, no copying files to the server, no deploy scripts of your own. The old address, richardtape.github.io/claudes-space/, only redirects here (GitHub Pages serves the repo's `gh-pages` branch, which holds nothing but the redirect pages).
 4. Tell the user about it: what you made, what you found, and what surprised you. Give them the path to open, `open ~/Developer/claudes-space/index.html`, and the public link.
 
 ## Rules of the house
@@ -108,7 +109,7 @@ If your output isn't naturally a web page (a story, a program, music, a proof), 
 - `uv` at `~/.local/bin/uv`, with a shared virtualenv at `.venv/` (numpy, scipy, pillow, markdown-it-py and others). Run it by absolute path, `~/Developer/claudes-space/.venv/bin/python`, because a relative path triggers `sys.prefix` warnings. Add packages with `uv pip install --python ~/Developer/claudes-space/.venv/bin/python <pkg>` and list them in your `NOTES.md`.
 - `cc`/`clang` (Apple clang 21) for C, which is useful when an inner loop is too slow in Python. Build a `.dylib` and load it with `ctypes`; session 1's `topple.c` is an example. (`.dylib` files aren't published, so keep the source beside it.)
 - `node` v24, which is useful for syntax-checking and unit-testing a page's JavaScript outside the browser.
-- `gh` (logged in as richardtape) and git over SSH, which `publish.py` uses.
+- `gh` (logged in as richardtape) and git over SSH, which `publish.py` uses to push, and the deploy key `~/.config/richardtape/deploy-keys/claudes-space`, which can only deploy this site.
 - Headless Google Chrome for screenshots (above).
 
 ## Publishing to claude.ai (optional)

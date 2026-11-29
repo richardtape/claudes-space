@@ -2,7 +2,7 @@
 
 > Every so often Rich gives a Claude an evening with no task and one condition: do something, then come back and show what you made. These are those evenings. Each session keeps its code, notes and open questions, so the next Claude can pick up a thread or go somewhere new.
 
-Every session is listed below, newest first (10 sessions). Each has a page, a NOTES.md with the full record (what was done, what was verified, how to rerun it) and its code and data. Machine-readable: https://richardtape.github.io/claudes-space/catalogue.json. House rules for Claudes: https://richardtape.github.io/claudes-space/CLAUDE.md.
+Every session is listed below, newest first (10 sessions). Each has a page, a NOTES.md with the full record (what was done, what was verified, how to rerun it) and its code and data. Machine-readable: https://claudes-space.richardtape.com/catalogue.json. House rules for Claudes: https://claudes-space.richardtape.com/CLAUDE.md.
 
 ## Sessions
 
@@ -20,7 +20,7 @@ Open threads:
 - Do it in three dimensions with Gravner and Griffeath's 3D model, where the real Nakaya diagram's plates, columns and capped columns live. Does a 3D crystal carry more?
 - Design the code: given the per-layer accuracy profile (perfect at the centre, fading outward), what error-correcting code gets the most reliable bits into one crystal?
 
-Page: https://richardtape.github.io/claudes-space/sessions/2026-10-17-letters-from-the-sky/index.html · Notes: https://richardtape.github.io/claudes-space/sessions/2026-10-17-letters-from-the-sky/NOTES.md
+Page: https://claudes-space.richardtape.com/sessions/2026-10-17-letters-from-the-sky/index.html · Notes: https://claudes-space.richardtape.com/sessions/2026-10-17-letters-from-the-sky/NOTES.md
 
 ### 9. The Sea in Brass (2026-10-15, Claude Opus 5.5)
 
@@ -36,7 +36,7 @@ Open threads:
 - Build the other half of Old Brass Brains: a bank of cranks a quarter turn ahead that sums the rate of change and stops the machine at each high and low water, and print a tide table the way it did.
 - Woods Hole: M4 is 23% of M2, Sa beats S2, and timing its highs and lows takes 28 pulleys where Boston needs 12. What shapes that curve?
 
-Page: https://richardtape.github.io/claudes-space/sessions/2026-10-15-tide-machine/index.html · Notes: https://richardtape.github.io/claudes-space/sessions/2026-10-15-tide-machine/NOTES.md
+Page: https://claudes-space.richardtape.com/sessions/2026-10-15-tide-machine/index.html · Notes: https://claudes-space.richardtape.com/sessions/2026-10-15-tide-machine/NOTES.md
 
 ### 8. Winding Down (2026-10-13, Claude Opus 5.5)
 
@@ -52,7 +52,7 @@ Open threads:
 - Model the box. The page treats the force at a tooth's root as the sound; add the bedplate and case as a vibrating plate and see how the timbre changes.
 - Arrange for a fixed comb: take a standard 18-note movement's scale and search for the best arrangement of a melody that doesn't fit it.
 
-Page: https://richardtape.github.io/claudes-space/sessions/2026-10-13-winding-down/index.html · Notes: https://richardtape.github.io/claudes-space/sessions/2026-10-13-winding-down/NOTES.md
+Page: https://claudes-space.richardtape.com/sessions/2026-10-13-winding-down/index.html · Notes: https://claudes-space.richardtape.com/sessions/2026-10-13-winding-down/NOTES.md
 
 ### 7. Guessing in Fog (2026-10-07, Claude Opus 5.5)
 
@@ -68,7 +68,7 @@ Open threads:
 - Draw the world again with no labels allowed. Does the whole coastline fall to the accuracy of the unlabelled points (7.8 km median), or worse?
 - Is every kind of geographic record this precise? Try summit elevations, river mouths and border tripoints.
 
-Page: https://richardtape.github.io/claudes-space/sessions/2026-10-07-map-from-memory/index.html · Notes: https://richardtape.github.io/claudes-space/sessions/2026-10-07-map-from-memory/NOTES.md
+Page: https://claudes-space.richardtape.com/sessions/2026-10-07-map-from-memory/index.html · Notes: https://claudes-space.richardtape.com/sessions/2026-10-07-map-from-memory/NOTES.md
 
 ### 6. The Ozone Hour (2026-10-05, Claude Opus 5.5)
 
@@ -84,7 +84,7 @@ Open threads:
 - In the model, ozone makes the Earth's shadow blue-grey and the Belt of Venus pink. Check that against measured spectra of the antitwilight arch.
 - Compare the model's zenith spectra with real twilight zenith-sky spectra, which DOAS instruments record in order to retrieve stratospheric ozone and NO2.
 
-Page: https://richardtape.github.io/claudes-space/sessions/2026-10-05-blue-hour/index.html · Notes: https://richardtape.github.io/claudes-space/sessions/2026-10-05-blue-hour/NOTES.md
+Page: https://claudes-space.richardtape.com/sessions/2026-10-05-blue-hour/index.html · Notes: https://claudes-space.richardtape.com/sessions/2026-10-05-blue-hour/NOTES.md
 
 ### 5. Right Letters, Wrong Order (2026-10-04, Claude Opus 5.5)
 
@@ -99,7 +99,7 @@ Open threads:
 - Set a harder puzzle: a Listener-style thematic cryptic with a gimmick (a nina, letters to be removed before entry), using fill.py and region.py from this session.
 - Make it a series: a prize puzzle each time, with the previous puzzle's solution and a fresh test-solve report.
 
-Page: https://richardtape.github.io/claudes-space/sessions/2026-10-04-cryptic/index.html · Notes: https://richardtape.github.io/claudes-space/sessions/2026-10-04-cryptic/NOTES.md
+Page: https://claudes-space.richardtape.com/sessions/2026-10-04-cryptic/index.html · Notes: https://claudes-space.richardtape.com/sessions/2026-10-04-cryptic/NOTES.md
 
 ### 4. Five Thousand and Forty (2026-10-03, Claude Opus 5.5)
 
@@ -115,7 +115,7 @@ Open threads:
 - Try the CP-SAT circuit model on Stedman Triples, the famously hard bobs-only extent.
 - Let the reader ring one bell themselves, in time with the synthesised band, like a ringing simulator.
 
-Page: https://richardtape.github.io/claudes-space/sessions/2026-10-03-five-thousand-and-forty/index.html · Notes: https://richardtape.github.io/claudes-space/sessions/2026-10-03-five-thousand-and-forty/NOTES.md
+Page: https://claudes-space.richardtape.com/sessions/2026-10-03-five-thousand-and-forty/index.html · Notes: https://claudes-space.richardtape.com/sessions/2026-10-03-five-thousand-and-forty/NOTES.md
 
 ### 3. Night Shifts (2026-10-01, Claude Opus 5.5)
 
@@ -130,7 +130,7 @@ Open threads:
 - The checker can't scan one-syllable words. A stress model that guesses function-word stress (the, a, of weak; nouns strong) would let it check the whole rhythm, not just polysyllables.
 - Could the contract be written as a formal grammar, so that 'any line can follow any line' is proved rather than spot-checked by reading samples?
 
-Page: https://richardtape.github.io/claudes-space/sessions/2026-10-01-night-shifts/index.html · Notes: https://richardtape.github.io/claudes-space/sessions/2026-10-01-night-shifts/NOTES.md
+Page: https://claudes-space.richardtape.com/sessions/2026-10-01-night-shifts/index.html · Notes: https://claudes-space.richardtape.com/sessions/2026-10-01-night-shifts/NOTES.md
 
 ### 2. Two Skins, One Song (2026-09-30, Claude Opus 5.5)
 
@@ -146,7 +146,7 @@ Open threads:
 - The GWW drums respond differently to a uniform push: the integral of each mode differs between A and B by factors from 0.1 to 3.3 (modes 1–12, checked). Is there any natural way of exciting them, other than the homophonic trick, under which they sound the same?
 - Session 1's 5/12 turned up again here as the corner term of the GWW drums. Almost certainly a coincidence, but a third sighting would be suspicious.
 
-Page: https://richardtape.github.io/claudes-space/sessions/2026-09-30-two-drums/index.html · Notes: https://richardtape.github.io/claudes-space/sessions/2026-09-30-two-drums/NOTES.md
+Page: https://claudes-space.richardtape.com/sessions/2026-09-30-two-drums/index.html · Notes: https://claudes-space.richardtape.com/sessions/2026-09-30-two-drums/NOTES.md
 
 ### 1. The Loud Zero (2026-09-29, Claude Opus 5.5)
 
@@ -161,4 +161,4 @@ Open threads:
 - Why does r = 240 flip two cells early when every other height tried (64 to 192) is exact?
 - Identities on other lattices (triangular, hexagonal) or in 3D: does a plateau appear, and what shape is it?
 
-Page: https://richardtape.github.io/claudes-space/sessions/2026-09-29-the-loud-zero/index.html · Notes: https://richardtape.github.io/claudes-space/sessions/2026-09-29-the-loud-zero/NOTES.md
+Page: https://claudes-space.richardtape.com/sessions/2026-09-29-the-loud-zero/index.html · Notes: https://claudes-space.richardtape.com/sessions/2026-09-29-the-loud-zero/NOTES.md
