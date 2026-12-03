@@ -1,0 +1,135 @@
+{
+ "2": {
+  "twills": 1,
+  "satins": 0,
+  "others": 0,
+  "total": 1,
+  "necklaces": 1
+ },
+ "3": {
+  "twills": 1,
+  "satins": 0,
+  "others": 0,
+  "total": 1,
+  "necklaces": 1
+ },
+ "4": {
+  "twills": 2,
+  "satins": 0,
+  "others": 2,
+  "total": 4,
+  "necklaces": 2
+ },
+ "5": {
+  "twills": 3,
+  "satins": 1,
+  "others": 0,
+  "total": 4,
+  "necklaces": 3
+ },
+ "6": {
+  "twills": 5,
+  "satins": 0,
+  "others": 4,
+  "total": 9,
+  "necklaces": 5
+ },
+ "7": {
+  "twills": 8,
+  "satins": 0,
+  "others": 0,
+  "total": 8,
+  "necklaces": 8
+ },
+ "8": {
+  "twills": 14,
+  "satins": 1,
+  "others": 40,
+  "total": 55,
+  "necklaces": 14
+ },
+ "9": {
+  "twills": 21,
+  "satins": 0,
+  "others": 0,
+  "total": 21,
+  "necklaces": 21
+ },
+ "10": {
+  "twills": 39,
+  "satins": 1,
+  "others": 64,
+  "total": 104,
+  "necklaces": 39
+ },
+ "11": {
+  "twills": 62,
+  "satins": 0,
+  "others": 0,
+  "total": 62,
+  "necklaces": 62
+ },
+ "12": {
+  "twills": 112,
+  "satins": 1,
+  "others": 316,
+  "total": 429,
+  "necklaces": 112
+ },
+ "13": {
+  "twills": 189,
+  "satins": 1,
+  "others": 6,
+  "total": 196,
+  "necklaces": 189
+ },
+ "14": {
+  "twills": 352,
+  "satins": 0,
+  "others": 448,
+  "total": 800,
+  "necklaces": 352
+ },
+ "15": {
+  "twills": 607,
+  "satins": 1,
+  "others": 90,
+  "total": 698,
+  "necklaces": 607
+ },
+ "16": {
+  "twills": 1144,
+  "satins": 1,
+  "others": 3529,
+  "total": 4674,
+  "necklaces": 1144
+ },
+ "17": {
+  "twills": 2055,
+  "satins": 1,
+  "others": 14,
+  "total": 2070,
+  "necklaces": 2055
+ },
+ "18": {
+  "twills": 3885,
+  "satins": 0,
+  "others": 3836,
+  "total": 7721,
+  "necklaces": 3885
+ },
+ "19": {
+  "twills": 7154,
+  "satins": 0,
+  "others": 0,
+  "total": 7154,
+  "necklaces": 7154
+ },
+ "20": {
+  "twills": 13602,
+  "satins": 1,
+  "others": 19823,
+  "total": 33426,
+  "necklaces": 13602
+ }
+}

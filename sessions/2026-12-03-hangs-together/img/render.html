@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>render</title>
+<style>
+  html, body { margin: 0; background: #121726; }
+  :root { --table: #0a0e19; }
+  .wrap { width: 1100px; height: 1100px; position: relative; overflow: hidden; }
+  .stage { position: absolute; left: 150px; top: 170px; width: 820px; height: 820px; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .rest { filter: brightness(0.62) saturate(0.85); }
+  .lifted { transform: translate(-7%, -8.5%) rotate(-2.2deg) scale(1.01); transform-origin: 60% 40%;
+            filter: drop-shadow(0 26px 24px rgba(4, 6, 16, 0.6)); }
+</style></head>
+<body><div class="wrap"><div class="stage"><canvas class="rest"></canvas><canvas class="lifted"></canvas></div></div>
+<script src="../page/cloth.js"></script>
+<script>
+  const D = Cloth.fromString('0001001010110111');
+  const info = Cloth.analyse(D);
+  const [rest, lifted] = document.querySelectorAll('canvas');
+  Cloth.draw(rest, D, { size: 820, threads: 28, show: 'rest', info, gap: '#0a0e19' });
+  Cloth.draw(lifted, D, { size: 820, threads: 28, show: 'lifted', info });
+</script></body></html>
